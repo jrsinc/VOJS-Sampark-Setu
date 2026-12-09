@@ -1,11 +1,13 @@
-// Paste the settings of YOUR Firebase project here (SETUP.md, step 2).
-// Firebase console > Project settings > Your apps > Web app > "Config".
-// These values identify the project; they are not passwords. Access is controlled by firestore.rules.
-export const firebaseConfig = {
-  apiKey: "PASTE_API_KEY",
-  authDomain: "PASTE_PROJECT_ID.firebaseapp.com",
-  projectId: "PASTE_PROJECT_ID",
-  storageBucket: "PASTE_PROJECT_ID.appspot.com",
-  messagingSenderId: "PASTE_SENDER_ID",
-  appId: "PASTE_APP_ID"
+const firebaseConfig = {
+  apiKey: "AIzaSyBOkVpwIK_7Azz5Q3zs5FfC7DqbtGhiaAU",
+  authDomain: "vojs-sampark-setu.firebaseapp.com",
+  projectId: "vojs-sampark-setu",
+  storageBucket: "vojs-sampark-setu.firebasestorage.app",
+  messagingSenderId: "691010308854",
+  appId: "1:691010308854:web:40cf12d14fc2e446247ad7",
+  measurementId: "G-JRH1R6Z4MB"
 };
+
+// Initialize Firebase
+const app = initializeApp(firebaseConfig);
+const analytics = getAnalytics(app);
