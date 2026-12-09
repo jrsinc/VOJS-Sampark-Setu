@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sampark Setu</title>
+<meta name="description" content="Sampark Setu: contact directory of Shree Visha Oswal Jain Samaj, Anand Ghatak.">
+<!-- Keeps the directory out of Google and other search engines. Anyone with the link can still open it. Delete this line to allow search engines. -->
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#1f4e9c">
+<link rel="icon" href="icons/icon-192.png">
+<link rel="apple-touch-icon" href="icons/icon-192.png">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Baloo+Bhai+2:wght@500;700&family=Mukta+Vaani:wght@400;500;700&display=swap">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+<header class="mast">
+  <div class="wrap">
+    <div class="mast-top">
+      <div>
+        <h1 data-i18n="title">Sampark Setu</h1>
+        <p data-i18n="org">Shree Visha Oswal Jain Samaj, Anand Ghatak</p>
+      </div>
+      <div class="mast-btns">
+        <button class="lang" id="lang-toggle" type="button">ગુજરાતી</button>
+        <button class="lang" id="signout-btn" type="button" data-i18n="signOut" hidden>Sign out</button>
+      </div>
+    </div>
+    <div class="tabs" id="tabs" role="tablist" hidden>
+      <button class="tab" id="tab-directory" role="tab" type="button" aria-selected="true" data-view="directory" data-i18n="tabFind">Find contacts</button>
+      <button class="tab" id="tab-change" role="tab" type="button" aria-selected="false" data-view="change" data-i18n="tabChange">Request a change</button>
+      <button class="tab" id="tab-admin" role="tab" type="button" aria-selected="false" data-view="admin" data-i18n="tabAdmin" hidden>Admin</button>
+    </div>
+  </div>
+</header>
+
+<main class="wrap">
+
+  <section class="panel" id="screen-setup" hidden>
+    <h2>Setup needed</h2>
+    <p>This directory is not connected to its database yet. Open <code>firebase-config.js</code>, paste your Firebase project settings, and upload the file again. The steps are in <code>SETUP.md</code>.</p>
+  </section>
+
+  <section class="panel" id="screen-loading">
+    <p class="hint" data-i18n="starting">Opening Sampark Setu…</p>
+  </section>
+
+  <!-- Admin sign-in -->
+  <section class="panel" id="screen-adminlogin" hidden>
+    <h2 data-i18n="adminSignin">Admin sign-in</h2>
+    <form id="admin-form" class="stack" novalidate>
+      <div class="field">
+        <label for="ad-email" data-i18n="email">Email</label>
+        <input id="ad-email" type="email" autocomplete="username" required>
+      </div>
+      <div class="field">
+        <label for="ad-pass" data-i18n="password">Password</label>
+        <input id="ad-pass" type="password" autocomplete="current-password" required>
+      </div>
+      <div class="row-btns">
+        <button class="btn primary" id="ad-go" type="submit" data-i18n="signIn">Sign in</button>
+        <button class="btn" id="ad-back" type="button" data-i18n="back">Back</button>
+      </div>
+    </form>
+    <p class="msg" id="admin-msg" role="status" hidden></p>
+  </section>
+
+  <!-- The directory -->
+  <div id="screen-app" hidden>
+
+    <section id="view-directory">
+      <div class="search">
+        <input id="search-box" type="search" autocomplete="off" data-i18n-ph="searchPh" placeholder="Search name, business or phone" aria-label="Search">
+      </div>
+      <div class="chips" id="area-chips" role="group" aria-label="Town"></div>
+      <p class="count" id="count-line" aria-live="polite"></p>
+      <div class="list" id="member-list"></div>
+      <div class="empty" id="list-state" hidden></div>
+    </section>
+
+    <!-- Anyone: ask the admin for a correction, a new entry, or a removal -->
+    <section id="view-change" hidden>
+      <form class="form" id="change-form" novalidate>
+        <h2 data-i18n="chTitle">Ask the admin for a change</h2>
+        <p class="hint" data-i18n="chHint">Only the admin changes the directory. Ask for a correction, a new family, or for your family's details to be removed.</p>
+        <div class="field">
+          <label for="ch-family" data-i18n="chFamily">Family (head of family's name)</label>
+          <input id="ch-family" type="text" maxlength="120" required>
+        </div>
+        <div class="field">
+          <label for="ch-note" data-i18n="chNote">What should be changed, added or removed</label>
+          <textarea id="ch-note" maxlength="600" required style="min-height:130px"></textarea>
+        </div>
+        <div class="two">
+          <div class="field">
+            <label for="ch-name" data-i18n="yourName">Your name</label>
+            <input id="ch-name" type="text" autocomplete="name" maxlength="120" required>
+          </div>
+          <div class="field">
+            <label for="ch-phone" data-i18n="yourPhone">Your mobile number</label>
+            <input id="ch-phone" type="tel" autocomplete="tel" maxlength="24" required>
+          </div>
+        </div>
+        <button class="btn primary" id="ch-send" type="submit" data-i18n="chSend">Send to admin</button>
+        <p class="msg" id="change-msg" role="status" hidden></p>
+      </form>
+    </section>
+
+    <!-- Admin -->
+    <section id="view-admin" hidden>
+      <div class="panel">
+        <h2 data-i18n="admRequests">Requests waiting</h2>
+        <div class="list" id="request-list"></div>
+      </div>
+      <div class="panel">
+        <h2 data-i18n="admTools">Directory tools</h2>
+        <p class="hint" id="adm-stats"></p>
+        <div class="row-btns">
+          <button class="btn" id="adm-add" type="button" data-i18n="admAdd">Add a family</button>
+          <label class="btn" for="import-file" data-i18n="admImport">Load the 2024 book file</label>
+          <input id="import-file" type="file" accept=".json,application/json" class="sr">
+        </div>
+        <p class="msg" id="import-msg" role="status" hidden></p>
+      </div>
+    </section>
+
+    <!-- Admin: add or edit one family -->
+    <section id="view-entry" hidden>
+      <form class="form" id="reg-form" novalidate>
+        <h2 id="form-title"></h2>
+        <div class="field">
+          <label for="f-name" data-i18n="fName">Head of family, full name</label>
+          <input id="f-name" type="text" maxlength="120" required>
+        </div>
+        <div class="field">
+          <label for="f-address" data-i18n="fAddress">Home address</label>
+          <textarea id="f-address" maxlength="400"></textarea>
+        </div>
+        <div class="two">
+          <div class="field">
+            <label for="f-area" data-i18n="fArea">Town</label>
+            <select id="f-area" class="area-select" required></select>
+          </div>
+          <div class="field">
+            <label for="f-pin" data-i18n="fPin">PIN code</label>
+            <input id="f-pin" type="text" inputmode="numeric" maxlength="10">
+          </div>
+        </div>
+        <div class="field">
+          <label for="f-biz" data-i18n="fBiz">Business or profession</label>
+          <input id="f-biz" type="text" maxlength="160">
+        </div>
+        <div class="field">
+          <label for="f-bizaddr" data-i18n="fBizAddr">Business address</label>
+          <textarea id="f-bizaddr" maxlength="400"></textarea>
+        </div>
+        <fieldset>
+          <legend data-i18n="fPhones">Phone numbers</legend>
+          <div id="phone-rows" class="stack-s"></div>
+          <div><button class="btn" id="add-phone" type="button" data-i18n="addPhone">Add another number</button></div>
+        </fieldset>
+        <p class="msg" id="form-msg" role="status" hidden></p>
+        <div class="row-btns">
+          <button class="btn primary" id="save-btn" type="submit" data-i18n="save">Save entry</button>
+          <button class="btn" id="entry-back" type="button" data-i18n="backDir">Back to the directory</button>
+        </div>
+      </form>
+    </section>
+
+    <p class="fine foot"><a href="privacy.html" data-i18n="privacy">Privacy</a> <button class="linkbtn" id="admin-link" type="button" data-i18n="adminSignin">Admin sign-in</button></p>
+  </div>
+</main>
+
+<script type="module" src="app.js"></script>
+</body>
+</html>
